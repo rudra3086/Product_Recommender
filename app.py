@@ -416,7 +416,7 @@ if query.strip():
         empty("No products matched your search. Try a shorter or broader query.")
 
 tab_rec, tab_cmp, tab_data, tab_eval, tab_how = st.tabs(
-    ["🔎 Recommendations", "⚖️ Compare methods", "📊 Dataset insights", "🧪 Evaluation", "ℹ️ How it works"]
+    ["🔎 Recommendations", "⚖️ Compare methods", "📊 Dataset insights", "🧪 Evaluation"]
 )
 
 # ---------------------------------------------------------------------------
