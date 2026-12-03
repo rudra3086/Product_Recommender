@@ -574,35 +574,5 @@ with tab_eval:
     with r:
         st.bar_chart(ev.set_index("Method")[["Recall@10 (%)"]])
 
-# ---------------------------------------------------------------------------
-# Tab 5: how it works
-# ---------------------------------------------------------------------------
-with tab_how:
-    c1, c2 = st.columns(2, gap="large")
-    with c1:
-        st.markdown("#### Pipeline")
-        st.markdown(
-            "1. **Search** finds the product: exact phrase, then all words, then fuzzy match.\n"
-            "2. **Content model:** title, store, categories and features (first 1,200 characters) are encoded by "
-            "all-MiniLM-L6-v2 into 384-dimensional vectors and searched with FAISS (cosine similarity).\n"
-            "3. **Collaborative model:** items bought by the same users are linked; the 100 most similar items are stored per item.\n"
-            "4. **Fusion:** the two top-20 lists are merged with Reciprocal Rank Fusion.\n"
-            "5. **Explanation:** tags show shared brand, shared category and shared feature words."
-        )
-        st.markdown("#### Why Reciprocal Rank Fusion?")
-        st.markdown("SBERT scores (about 0.78 to 0.85) and collaborative scores (about 0.37 to 0.41) are on different scales, "
-                    "so RRF combines **ranks** instead of scores.")
-    with c2:
-        st.markdown("#### Formulas")
-        st.latex(r"\mathrm{sim}(a,b)=\frac{c(a,b)}{\sqrt{f(a)\,f(b)}}")
-        st.latex(r"\mathrm{RRF}(d)=\sum_{m\in\{\mathrm{SBERT},\,\mathrm{CF}\}}\frac{1}{k+\mathrm{rank}_m(d)},\quad k=60")
-        st.markdown("#### Known limitations")
-        st.markdown(
-            "- Recall@10 is low in absolute terms (3.4%) because the data is sparse and there are 77,225 candidates.\n"
-            "- Only the last item of a user's history is used as the query.\n"
-            "- Rarely bought items (about one third of the catalogue) have weak collaborative evidence.\n"
-            "- A GRU sequential model was tried but not adopted (Recall@10 of 0.0 within the available resources)."
-        )
-
 st.markdown("---")
 st.caption("Office Products Recommender · SBERT + FAISS + Collaborative Filtering + Reciprocal Rank Fusion")
