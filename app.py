@@ -88,66 +88,53 @@ section[data-testid="stSidebar"] h3 { font-size: 0.8rem; letter-spacing: .08em; 
 .compact .thumb { display:none; } .compact .rank { flex-basis:26px; height:26px; font-size:.75rem; }
 
 /* inputs and tabs */
-div[data-baseweb="input"] > div,
-div[data-baseweb="select"] > div {
-    background-color:#fff !important;
-    border:1px solid #cbd5e1 !important;
-    border-radius:14px !important;
-    box-shadow:none !important;
-}
-div[data-testid="stTextInput"] input {
-    background-color:transparent !important;
-    color:#0f172a !important;
-    -webkit-text-fill-color:#0f172a !important;
-    caret-color:#2563eb !important;
-    color-scheme:light;
-    padding:.75rem .9rem;
-}
-div[data-testid="stTextInput"] input::placeholder {
-    color:#64748b !important;
-    -webkit-text-fill-color:#64748b !important;
-    opacity:1 !important;
-}
-div[data-testid="stSelectbox"] *,
-div[data-baseweb="popover"] [role="option"] {
-    color:#0f172a !important;
-}
-div[data-baseweb="popover"] ul,
-div[data-baseweb="popover"] [role="listbox"] {
-    background:#fff !important;
-}
-div[data-baseweb="popover"] [role="option"]:hover {
-    background:#eff6ff !important;
-}
-section[data-testid="stSidebar"] p,
-section[data-testid="stSidebar"] label,
-section[data-testid="stSidebar"] label span,
-section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
-section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
-    color:#334155 !important;
-}
-.stButton button {
-    background:#fff !important;
-    color:#0f172a !important;
-    border:1px solid #cbd5e1 !important;
-    border-radius:12px !important;
-}
-.stButton button:hover {
-    background:#f1f5f9 !important;
-    border-color:#94a3b8 !important;
-}
-button[data-baseweb="tab"] {
-    color:#475569 !important;
-    font-weight:600;
-}
-button[data-baseweb="tab"][aria-selected="true"] {
-    color:#2563eb !important;
-}
-button[data-baseweb="tab"]:hover {
-    color:#1d4ed8 !important;
-}
+div[data-baseweb="input"] > div, div[data-baseweb="select"] > div { background:#fff; border-radius:14px !important; border-color:rgba(15,23,42,0.12) !important; }
+div[data-testid="stTextInput"] input { color:#0f172a !important; -webkit-text-fill-color:#0f172a !important; padding:.75rem .9rem; }
+div[data-testid="stTextInput"] input::placeholder { color:#64748b !important; -webkit-text-fill-color:#64748b !important; opacity:1 !important; }
+div[data-testid="stSelectbox"] * { color:#0f172a !important; }
+button[data-baseweb="tab"] { font-weight:600; }
 div[data-testid="stMetric"] { background:#fff; border:1px solid rgba(15,23,42,0.08); border-radius:16px; padding:.7rem 1rem; }
+
+/* ---- contrast hardening: force readable colours whatever theme the viewer uses ---- */
+:root { color-scheme: light; }
+html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] { background-color:#f8fafc; color:#0f172a; }
+.stApp p, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp label, .stApp legend,
+[data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] *,
+[data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] *,
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] *,
+[data-testid="stRadio"] *, [data-testid="stCheckbox"] *, [data-testid="stSlider"] *,
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary *,
+[data-testid="stMetric"] *, [data-testid="stMetricValue"], [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] *,
+button[data-baseweb="tab"], button[data-baseweb="tab"] * { color:#0f172a !important; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * { color:#475569 !important; }
+button[data-baseweb="tab"][aria-selected="true"], button[data-baseweb="tab"][aria-selected="true"] * { color:#1d4ed8 !important; }
+/* keep coloured pieces of the custom cards as designed */
+.rank { color:#ffffff !important; }
+.tag.src { color:#3730a3 !important; } .tag.why { color:#166534 !important; }
+.score { color:#0f766e !important; } .eyebrow { color:#3730a3 !important; }
+.hero p, .meta, .stat span { color:#475569 !important; }
+.hero h1, .p-title, .rec-body h4, .stat b { color:#0f172a !important; }
+
+/* sidebar */
+section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div { background:#ffffff !important; }
+section[data-testid="stSidebar"] h3 { color:#64748b !important; }
+section[data-testid="stSidebar"] button { background:#f1f5f9 !important; border:1px solid rgba(15,23,42,0.12) !important; }
+section[data-testid="stSidebar"] button, section[data-testid="stSidebar"] button * { color:#0f172a !important; }
+
+/* search box and select: white field, dark text, visible border */
+div[data-baseweb="input"], div[data-baseweb="input"] > div, div[data-baseweb="base-input"],
+div[data-baseweb="select"] > div { background-color:#ffffff !important; border:1px solid #94a3b8 !important; }
+div[data-testid="stTextInput"] input, div[data-baseweb="input"] input, div[data-baseweb="base-input"] input {
+    background-color:#ffffff !important; color:#0f172a !important; -webkit-text-fill-color:#0f172a !important; caret-color:#0f172a !important; }
+div[data-testid="stTextInput"] input::placeholder { color:#64748b !important; -webkit-text-fill-color:#64748b !important; opacity:1 !important; }
+div[data-testid="stSelectbox"] svg { fill:#475569 !important; }
+div[data-testid="stDownloadButton"] button { background:#ffffff !important; border:1px solid #94a3b8 !important; }
+div[data-testid="stDownloadButton"] button, div[data-testid="stDownloadButton"] button * { color:#0f172a !important; }
+.notice { border-radius:14px; padding:.8rem 1rem; margin:.5rem 0; font-size:.92rem; }
+.notice.info { background:#dbeafe; color:#1e3a8a !important; border:1px solid #93c5fd; }
+.notice.ok { background:#dcfce7; color:#14532d !important; border:1px solid #86efac; }
 </style>
+
 """
 st.markdown(CSS, unsafe_allow_html=True)
 
@@ -358,6 +345,10 @@ def empty(msg):
     st.markdown(f"<div class='empty'>{escape(msg)}</div>", unsafe_allow_html=True)
 
 
+def notice(msg, kind="info"):
+    st.markdown(f"<div class='notice {kind}'>{escape(msg)}</div>", unsafe_allow_html=True)
+
+
 def label(text):
     st.markdown(f"<div class='section-label'>{escape(text)}</div>", unsafe_allow_html=True)
 
@@ -479,8 +470,8 @@ if selected_idx is not None:
                     for f in q["features"][:8]:
                         st.markdown(f"- {f}")
             if not c_list:
-                st.info("This product has no collaborative neighbours (rarely bought). "
-                        "Hybrid results fall back to content similarity only.")
+                notice("This product has no collaborative neighbours (rarely bought). "
+                       "Hybrid results fall back to content similarity only.", "info")
         with right:
             label(f"Top {len(rows)} · {method}")
             if rows:
@@ -577,7 +568,7 @@ with tab_eval:
     l, r = st.columns([1, 1.2], gap="large")
     with l:
         st.dataframe(ev, hide_index=True, **STRETCH)
-        st.success("RRF is the best method that returns ten items: 3.4% versus 2.6% for the best single model.")
+        notice("RRF is the best method that returns ten items: 3.4% versus 2.6% for the best single model.", "ok")
         st.caption("The union returns up to 20 items, so it is not comparable with the top-10 methods. "
                    "A random guess among 77,225 products would score about 0.013%.")
     with r:
